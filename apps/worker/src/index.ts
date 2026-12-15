@@ -9,6 +9,7 @@ import "@kebab/env/load";
  * 07/13/19 CET, 08/14/20 CEST). RUN_HOURS_UTC is the single knob.
  */
 import { nextRunDate, RUN_HOURS_UTC } from "@kebab/core";
+import { deleteExpiredAuthData } from "./auth-cleanup";
 import { runIngest } from "./ingest";
 import { annotateReadyStories, runAutoRewrites } from "./rewrite";
 
@@ -24,6 +25,12 @@ function msUntilNextRun(now: Date): { ms: number; at: Date } {
 
 async function safeRun(reason: string): Promise<void> {
   log("worker.run_start", { reason });
+  try {
+    await deleteExpiredAuthData();
+  } catch {
+    log("worker.auth_cleanup_failed");
+  }
+
   try {
     const result = await runIngest();
     log("worker.run_done", {

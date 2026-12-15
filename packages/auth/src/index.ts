@@ -27,8 +27,19 @@ export const auth = betterAuth({
     provider: "pg",
     schema: { user, session, account, verification },
   }),
+  session: { expiresIn: 7 * 24 * 60 * 60, updateAge: 24 * 60 * 60 },
+  databaseHooks: {
+    session: {
+      create: {
+        // Keep IP-based abuse prevention, but do not persist device data.
+        before: async (data) => ({ data: { ...data, ipAddress: null, userAgent: null } }),
+      },
+    },
+  },
   plugins: [
     magicLink({
+      expiresIn: 300,
+      storeToken: "hashed",
       sendMagicLink: async ({ email, url }) => {
         await sendMagicLinkEmail(email, url);
       },

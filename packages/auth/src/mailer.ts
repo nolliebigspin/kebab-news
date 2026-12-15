@@ -24,6 +24,7 @@ function getTransporter(): Transporter {
     port: SMTP_PORT,
     // 465 = implicit TLS; everything else (587/STARTTLS) negotiates upward.
     secure: SMTP_PORT === 465,
+    requireTLS: SMTP_PORT !== 465,
     auth: { user: SMTP_USER, pass: SMTP_PASS },
   });
   return transporter;
@@ -40,7 +41,7 @@ export async function sendMagicLinkEmail(to: string, url: string): Promise<void>
     from,
     to,
     subject: "Dein Anmeldelink für kebab.news",
-    text: `Hallo,\n\nmit diesem Link meldest du dich bei kebab.news an:\n\n${url}\n\nDer Link ist nur kurze Zeit gültig und kann einmal verwendet werden. Falls du diese Anmeldung nicht angefordert hast, kannst du diese E-Mail ignorieren.\n\n— kebab.news`,
-    html: `<p>Hallo,</p><p>mit diesem Link meldest du dich bei kebab.news an:</p><p><a href="${url}">Bei kebab.news anmelden</a></p><p>Der Link ist nur kurze Zeit gültig und kann einmal verwendet werden. Falls du diese Anmeldung nicht angefordert hast, kannst du diese E-Mail ignorieren.</p><p>— kebab.news</p>`,
+    text: `Hallo,\n\nmit diesem Link meldest du dich bei kebab.news an:\n\n${url}\n\nDer Link ist fünf Minuten gültig und kann einmal verwendet werden. Falls du diese Anmeldung nicht angefordert hast, kannst du diese E-Mail ignorieren.\n\n— kebab.news`,
+    html: `<p>Hallo,</p><p>mit diesem Link meldest du dich bei kebab.news an:</p><p><a href="${url}">Bei kebab.news anmelden</a></p><p>Der Link ist fünf Minuten gültig und kann einmal verwendet werden. Falls du diese Anmeldung nicht angefordert hast, kannst du diese E-Mail ignorieren.</p><p>— kebab.news</p>`,
   });
 }
