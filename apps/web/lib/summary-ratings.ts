@@ -48,6 +48,11 @@ export async function getSummaryRatingSnapshot(
 ): Promise<SummaryRatingSnapshot> {
   const aggregate = await db
     .select({
+      own: userId
+        ? sql<
+            number | null
+          >`max(${summaryRatings.value}) filter (where ${summaryRatings.userId} = ${userId})`
+        : sql<null>`null`,
       up: sql<number>`count(*) filter (where ${summaryRatings.value} = 1)::int`,
       down: sql<number>`count(*) filter (where ${summaryRatings.value} = -1)::int`,
       score: sql<number>`coalesce(sum(${summaryRatings.value}), 0)::int`,
@@ -55,20 +60,11 @@ export async function getSummaryRatingSnapshot(
     .from(summaryRatings)
     .where(eq(summaryRatings.summaryId, summaryId));
 
-  let userValue: RatingValue | null = null;
-  if (userId) {
-    const own = await db
-      .select({ value: summaryRatings.value })
-      .from(summaryRatings)
-      .where(and(eq(summaryRatings.summaryId, summaryId), eq(summaryRatings.userId, userId)))
-      .limit(1);
-    userValue = own[0]?.value === 1 ? 1 : own[0]?.value === -1 ? -1 : null;
-  }
-
+  const own = aggregate[0]?.own;
   return {
     up: aggregate[0]?.up ?? 0,
     down: aggregate[0]?.down ?? 0,
     score: aggregate[0]?.score ?? 0,
-    userValue,
+    userValue: own === 1 || own === -1 ? own : null,
   };
 }

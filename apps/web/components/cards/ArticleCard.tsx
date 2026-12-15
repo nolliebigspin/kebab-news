@@ -86,6 +86,12 @@ export function ArticleMeta({
       <time dateTime={date.toISOString()} title={formatDate(date, "datetime")}>
         {formatRelative(date)}
       </time>
+      <Link
+        href="/methodik#ki"
+        className="relative z-10 text-ink-soft underline decoration-line underline-offset-4 hover:text-brand-ink"
+      >
+        {t("ai_label")}
+      </Link>
       {corrected ? <Badge variant="warn">{t("corrected")}</Badge> : null}
     </div>
   );

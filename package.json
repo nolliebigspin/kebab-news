@@ -31,6 +31,9 @@
     "check:ts": "tsc --noEmit",
     "check:all": "bun check:imports && bun check:format && bun check:lint && bun check:ts"
   },
+  "overrides": {
+    "baseline-browser-mapping": "^2.11.0"
+  },
   "devDependencies": {
     "@biomejs/biome": "^2.4.12",
     "@types/node": "^25.6.0",
@@ -38,6 +41,6 @@
     "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
     "typescript": "^6.0.3",
-    "vitest": "^2.1.9"
+    "vitest": "^4.1.12"
   }
 }

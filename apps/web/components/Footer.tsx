@@ -14,7 +14,8 @@ export async function Footer() {
   const [t, tHeader, latest] = await Promise.all([
     getTranslations("footer"),
     getTranslations("header"),
-    loadLatestPublishedAt(),
+    // Keep legal pages and navigation available during a database outage.
+    loadLatestPublishedAt().catch(() => null),
   ]);
 
   const columns = [

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Über uns",
   description:
-    "Warum kebab.news Nachrichten aus vielen Quellen transparent zusammenfasst, statt Neutralität zu versprechen.",
+    "Wie du mit kebab.news Quellen vergleichst, Aussagen überprüfst und unterschiedliche Perspektiven erkennst.",
   path: "/ueber-uns",
 });
 
@@ -18,7 +18,7 @@ export default function AboutPage() {
     <Container className="py-12 sm:py-16">
       <PageHeader
         title="We wrapped the news."
-        lede="Viele Originalbeiträge beleuchten dasselbe Thema. Wir stecken sie auf einen Spieß, ohne Unterschiede glattzubügeln."
+        lede="kebab.news ist ein Werkzeug für den Quellenvergleich. Du kannst Schlagzeilen nebeneinander lesen, die Zusammenfassung mit den Originalen abgleichen und dir selbst ein Urteil bilden."
       />
       <section className="mt-14 grid max-w-4xl gap-10 md:grid-cols-2">
         <div>

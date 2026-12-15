@@ -2,7 +2,7 @@
 
 > **Viele Quellen. Eine verständliche Zusammenfassung. Alle Unterschiede transparent.**
 
-kebab.news bündelt Originalbeiträge zum selben Thema und veröffentlicht daraus verständliche Artikel. Es verspricht keine vollständige Neutralität, sondern zeigt Belege, Unsicherheiten, Unterschiede, mögliche Rahmungen und Korrekturen.
+kebab.news ist ein Werkzeug für den Quellenvergleich. Es bündelt Originalbeiträge zum selben Thema und fasst sie verständlich zusammen. Es verspricht keine vollständige Neutralität, sondern zeigt Belege, Unsicherheiten, Unterschiede, mögliche Rahmungen und Korrekturen.
 
 ## Product
 
@@ -39,7 +39,7 @@ The structured summary contract lives in `packages/core/src/story-summary.ts`. I
 - Share analytics store only summary, channel and timestamp.
 - The current pipeline imports RSS headlines and teasers, not full article bodies.
 
-Jeder Artikel weist aus, ob er automatisch oder manuell erstellt und ob er redaktionell geprüft wurde. Das schafft Transparenz, ist aber weder Haftungsausschluss noch Qualitätsgarantie.
+Der Artikelkopf kennzeichnet die KI-Erstellung und verlinkt auf die Methodik. Die Veröffentlichung erfolgt automatisch. Siehe auch [Datenschutz und Betrieb](docs/datenschutz-check.md).
 
 ## Local development
 
@@ -55,9 +55,8 @@ Operator commands:
 ```bash
 mise exec -- bun ingest:run
 mise exec -- bun rewrite:run --story <story-slug>
-mise exec -- bun rewrite:publish --story <story-slug> --reviewed-by <name>
-# or make the unreviewed state explicit:
-mise exec -- bun rewrite:publish --story <story-slug> --unreviewed
+# Only for recovery of an unpublished version
+mise exec -- bun rewrite:publish --story <story-slug>
 mise exec -- bun seed:outlets
 ```
 

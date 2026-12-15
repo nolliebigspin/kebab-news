@@ -1,7 +1,12 @@
 import { comments, db, publishedArticles, stories, user } from "@kebab/db";
 import { eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createComment, deleteOwnComment, updateOwnComment } from "../../apps/web/lib/comments";
+import {
+  createComment,
+  deleteOwnComment,
+  listComments,
+  updateOwnComment,
+} from "../../apps/web/lib/comments";
 
 const STORY_SLUG = "__comments_story__";
 const SUMMARY_SLUG = "__comments_summary__";
@@ -56,6 +61,14 @@ describe("comment ownership", () => {
     });
     commentId = created.id;
     expect(created.content).toBe("Eine sachliche Ergänzung.");
+  });
+
+  it("returns ownership without exposing account identifiers", async () => {
+    for (const viewer of [USERS[0], USERS[1], undefined]) {
+      const [comment] = await listComments(summaryId, viewer);
+      expect(comment.isOwn).toBe(viewer === USERS[0]);
+      expect(comment).not.toHaveProperty("userId");
+    }
   });
 
   it("does not let another user edit the comment", async () => {

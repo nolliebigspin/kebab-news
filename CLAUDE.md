@@ -6,7 +6,7 @@ This file is read by Claude Code on every session. It is the source of truth for
 
 ## I. Vision (the why)
 
-kebab.news is a German-language news platform that clusters multiple reports about one event into a short, readable and transparent summary. It does **not** claim complete neutrality. Trust comes from visible evidence, uncertainties, disagreements, framing choices and version history.
+kebab.news is a German-language source comparison tool that clusters multiple reports about one event into a short, readable and transparent summary. It does **not** claim complete neutrality. Trust comes from visible evidence, uncertainties, disagreements, framing choices and version history.
 
 **Stance:** *Sources first. No fake neutrality.* Facts, interpretation and uncertainty remain semantically distinct. Framing annotations are cautious analyses, never objective ratings of an outlet.
 
@@ -43,7 +43,7 @@ The learning area teaches bias, framing and source literacy through concrete exa
 
 We deliberately do **not** scrape article bodies. Same pattern as Ground News: headlines + teasers carry most of the framing signal, and skipping body scraping removes the open DE legal question around derivative works while keeping paywalled outlets (NZZ, FAZ) in the spectrum. See §VII.
 
-The published article lives at `/artikel/[slug]`. Articles are generated and published autonomously; the page carries no generation or review disclosure. Original contributions are always linked.
+The published article lives at `/artikel/[slug]`. Articles are generated and published autonomously. The article header discloses AI generation and links to `/methodik#ki`. Original contributions are always linked.
 
 `/artikel` is the accumulating archive of published summaries, newest first.
 
@@ -102,7 +102,7 @@ Versions are pinned in `mise.toml`, `package.json`, and `bun.lock`. Do not write
 - **Client-safe core imports:** Client Components may only import `@kebab/core/site`, `@kebab/core/lean` and `@kebab/core/text-anchor`. The `@kebab/core` barrel (and `constants.ts`, which re-exports from `@kebab/db`) pulls the Postgres driver into the browser bundle.
 - **SEO/AEO:** every page builds metadata through `pageMetadata()` (`apps/web/lib/seo.ts`, own canonical, never inherited) and schema.org data through `apps/web/lib/structured-data.ts` + `<JsonLd>`. Sitemap, feed and `/llms.txt` are ISR route handlers.
 - **i18n:** next-intl, kept in place so other languages can be added later. For now German is the only shipped locale — English content was removed to focus on the German-speaking market. Strings live in `apps/web/messages/de.json`; the request config currently resolves to `de`.
-- **Database:** Postgres + Drizzle ORM + `pgvector` (semantic clustering). Driver is `postgres-js` (standard wire protocol), so it runs against Neon today and any self-hosted Postgres later — switching providers is a `DATABASE_URL` change. The driver is encapsulated in `packages/db`; nothing else knows it.
+- **Database:** Self-hosted Postgres + Drizzle ORM + `pgvector` on Hetzner in Nuremberg, Germany. The `postgres-js` driver is encapsulated in `packages/db`.
 - **Scheduled jobs:** long-running ingest worker (`apps/worker`) with an in-process scheduler (`RUN_HOURS_UTC`), deployed as a container (Dokploy). No HTTP route, no Vercel-Cron, no external queue.
 - **AI — Embeddings:** Voyage AI (`voyage-3-lite`, 512 dims, direct HTTP).
 - **AI — Framing annotation:** Gemini Flash-Lite (Google API, direct HTTP, one batch per topic).
@@ -153,7 +153,7 @@ These are non-negotiable. Violating them is the most common mistake — see Sect
 4. **DB migrations are generated, never hand-edited.** Run `mise exec -- bun db:generate` after schema changes, then `mise exec -- bun db:migrate`. Do not edit the generated SQL files in `packages/db/drizzle/` by hand. The metadata snapshots in `packages/db/drizzle/meta/` are also generated; the only time you touch them is to repair a known-broken chain (see §IX).
 5. **No AI calls in the web app.** All AI work runs in the worker or operator commands. Page renders and reader-interaction routes never call a model.
 6. **Rewrite output is structured.** Gemini is called with `responseMimeType: "application/json"` and `responseJsonSchema`. The output is Zod-validated before persistence. On parse failure, the rewrite is aborted and logged — never saved as partial garbage.
-7. **The pipeline is autonomous — no review gate.** Generation publishes directly (`published_at` set on insert). There is no draft state, no review receipt and no generation/review disclosure on the article surface. Do not reintroduce a manual approval step, a "Ungeprüft" badge or an origin label unless the operator asks for it.
+7. **The pipeline is autonomous.** Generation publishes directly (`published_at` set on insert). Keep the unobtrusive AI disclosure and methodology link. Do not introduce manual approval unless the operator asks for it.
 8. **Original sources are always visible.** Every published article has a "Quellen" section listing every outlet that fed the rewrite, with link-outs. No rewrite ships without sources.
 9. **No body scraping.** v1 uses only RSS headlines + teasers — for the rewrite input, for the radar UI, for everything. Same pattern as Ground News. Removing this constraint requires editing this rule and reopening the DE press-law question in §VII first.
 10. **German only (for now).** Reusable interface strings belong in `messages/de.json`; long page-specific editorial copy may be colocated with its German-only route. next-intl stays wired for a later locale expansion.
@@ -167,13 +167,13 @@ The agent should flag these before merging anything that touches them. **The leg
 
 - **"Tool, not portal" is a positioning choice, not a legal shield.** We present kebab.news as an information tool, but Presserecht / Persönlichkeitsrecht attach to what the tool *does* — publishing statements about named persons — not to the label. Don't oversell the framing as if it removed the obligations.
 - **The real exposure is wrong AI statements about identifiable people.** Generating coverage of named persons/organizations triggers Sorgfaltspflicht. Mitigation in the product: the rewrite prompt (`REWRITE_SYSTEM_PROMPT`, `REWRITE_PROMPT_VERSION` v2+) requires source-attributed, subjunctive phrasing ("laut X") for any claim about a person and forbids inventing facts. Keep this constraint when editing the prompt.
-- **The article surface carries no generation or review disclosure (operator decision, July 2026).** Articles are published autonomously and unreviewed, and the page no longer says so. This removes the mitigating signal that a wrong statement was machine-generated and flagged as unchecked — the Sorgfaltspflicht for statements about identifiable persons is unchanged and rests entirely on the prompt constraints plus the operator. The Impressum still declares automated creation under § 18 MStV; keep that. Flag this before public livegang, together with the UG/GmbH item below.
+- **AI disclosure:** The operator requested a short disclosure beside the source count and a link to the methodology. Keep the automated workflow visible in the Impressum. A disclosure does not resolve editorial duties for statements about identifiable people.
 - **Run it through a company, not personally.** The intent is to operate the platform via the operator's company (e.g. UG/GmbH) so press-law liability and finances sit with the legal entity rather than the operator privately. Until that's set up, the Impressum still names a private operator and personal liability stands — flag this before public livegang.
 - **We don't scrape article bodies.** RSS headlines + teasers only. This removes the open DE derivative-work question, keeps paywalled outlets (NZZ, FAZ) in the spectrum, and matches Ground News' pattern. If body scraping is ever reintroduced, the legal question reopens and requires media-lawyer review before any `/artikel/[slug]` is publicly deployed.
 - **Press snippet right (§ 87f ff. UrhG / Art. 15 DSM).** Headlines are generally unprotected; full RSS teasers may exceed "sehr kurze Auszüge". Ground News sits outside the EU regime — we can't copy it 1:1. If a verlag complains, the lever is to shorten or stop displaying teasers (teasers can stay internal for clustering/AI without being shown).
 - **DSA / NetzDG:** named human moderation contact required if and when comments ship. Not required for the read-only article surface.
-- **DSGVO — email + accounts are now collected (this reversed the v1 "no email" stance).** Voting requires a magic-link account, so we store the user's **email address** plus session records, on Art. 6(1)(b) (the login is a service the user requested). A **technically necessary session cookie** is set on login — Vercel Analytics stays cookieless, but the site is no longer fully cookie-free. The **SMTP provider that sends the login emails is a processor** — an AVV is required and it must be named in the Datenschutz page. No raw vote IPs persist anymore (the IP-hash mechanism was removed entirely). Provide an account-deletion path (Art. 17) via the Impressum contact. **Flag before public livegang:** confirm the chosen SMTP provider is EU/AVV-covered and the Datenschutz wording matches the actual provider.
-- **Impressum + Datenschutz pages exist and carry real operator data** (`/impressum`, `/datenschutz`): Einzelunternehmen Alec Winter, Hamburg, Kleinunternehmer § 19 UStG; Datenschutz names Vercel (hosting + cookieless Analytics, EU), Neon (DB, EU), the email/account + session-cookie processing on Art. 6(1)(b), and the SMTP processor. A media-lawyer review before public livegang is still advisable, but the pages are no longer placeholders. Don't market the project as "gemeinnützig" — that's a Finanzamt status, not a self-label; the footer says "unabhängig".
+- **DSGVO** — Better Auth magic links go through Brevo. Vercel functions target Frankfurt, while the CDN operates globally. Cookieless Web Analytics is limited to public reading routes. See `docs/datenschutz-check.md` before changing providers, retention or analytics.
+- **Impressum and Datenschutz** use the operator details in `apps/web/messages/de.json`. Account deletion requests go to the published contact. Confirm the legal entity and have the wording reviewed. Do not call the project "gemeinnützig".
 
 ---
 

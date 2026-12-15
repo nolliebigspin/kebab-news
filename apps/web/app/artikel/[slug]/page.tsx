@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { FiCheck, FiChevronDown, FiHelpCircle } from "react-icons/fi";
 import { CommentsSection } from "@/components/CommentsSection";
 import { FramingText } from "@/components/FramingText";
@@ -18,7 +19,7 @@ import { pageMetadata } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 import { absoluteUrl } from "@/lib/site";
 import { loadPublishedStory } from "@/lib/stories";
-import { newsArticleSchema } from "@/lib/structured-data";
+import { articleSchema } from "@/lib/structured-data";
 import { getSummaryRatingSnapshot } from "@/lib/summary-ratings";
 
 export async function generateMetadata({
@@ -43,7 +44,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime: data.summary.publishedAt?.toISOString(),
       modifiedTime: data.summary.rewrittenAt.toISOString(),
-      section: "Nachrichten",
+      section: "Quellenvergleich",
       authors: [absoluteUrl("/ueber-uns")],
     },
   });
@@ -86,13 +87,16 @@ function SectionHeading({ id, children }: { id: string; children: React.ReactNod
 
 export default async function ArticleDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const data = await loadPublishedStory(slug);
+  const [data, session, t] = await Promise.all([
+    loadPublishedStory(slug),
+    getSession(),
+    getTranslations("articleOrigin"),
+  ]);
   if (!data) notFound();
   if (slug !== data.story.slug) permanentRedirect(`/artikel/${data.story.slug}`);
-  const session = await getSession();
   const [rating, comments] = await Promise.all([
     getSummaryRatingSnapshot(data.summary.id, session?.user.id),
-    listComments(data.summary.id),
+    listComments(data.summary.id, session?.user.id),
   ]);
 
   const path = `/artikel/${data.story.slug}`;
@@ -105,7 +109,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
   return (
     <article>
       <JsonLd
-        data={newsArticleSchema({
+        data={articleSchema({
           path,
           headline: summary.neutralHeadline,
           description: data.shortSummary,
@@ -131,6 +135,12 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
             <a href="#quellen" className="tabular font-semibold text-ink-soft hover:text-brand-ink">
               {summary.sourceCount} Quellen
             </a>
+            <Link
+              href="/methodik#ki"
+              className="text-ink-soft underline decoration-line underline-offset-4 hover:text-brand-ink"
+            >
+              {t("notice")}
+            </Link>
             {summary.status === "corrected" ? <Badge variant="warn">korrigiert</Badge> : null}
             {summary.version > 1 ? <Badge variant="muted">Version {summary.version}</Badge> : null}
           </div>
@@ -354,7 +364,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
           />
           <CommentsSection
             summaryId={summary.id}
-            currentUserId={session?.user.id}
+            isAuthenticated={Boolean(session)}
             comments={comments.map((comment) => ({
               ...comment,
               createdAt: comment.createdAt.toISOString(),

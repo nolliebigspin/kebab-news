@@ -13,7 +13,7 @@ export const organizationRef = { "@id": ORG_ID } as const;
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "NewsMediaOrganization",
+    "@type": "Organization",
     "@id": ORG_ID,
     name: SITE.name,
     url: SITE.url,
@@ -38,6 +38,7 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": SITE_ID,
     name: SITE.name,
+    description: SITE.description,
     url: SITE.url,
     inLanguage: SITE.language,
     publisher: organizationRef,
@@ -85,7 +86,7 @@ export function itemListSchema(
 }
 
 /**
- * The homepage as a news front page: its main entity is the ranked top-story
+ * The home page highlights topics by source coverage. Its main entity is the ranked
  * list, `dateModified` is the freshest article, and `speakable` points voice
  * assistants at the top headlines.
  */
@@ -112,7 +113,7 @@ export function homePageSchema(input: {
   };
 }
 
-export function newsArticleSchema(input: {
+export function articleSchema(input: {
   path: string;
   headline: string;
   description: string;
@@ -125,7 +126,7 @@ export function newsArticleSchema(input: {
   const url = absoluteUrl(input.path);
   return {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": "Article",
     "@id": `${url}#article`,
     mainEntityOfPage: url,
     url,

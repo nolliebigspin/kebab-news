@@ -16,7 +16,7 @@ kebab.news does not promise neutrality. Its reader-facing units are a **Thema** 
 
 `published_articles` remains the append-only summary-version table. `version`, `status`, `change_summary` and `correction_note` make updates auditable. Generated updates compare themselves with the current public version and record the newly added information in `change_summary`. `stories.published_article_id` is the only public version; older rows remain available to the editorial workflow. The public URL uses the stable `stories.slug`, independent of version-internal slugs. `summary_sources` freezes the exact article receipts for each new version so later cluster changes cannot rewrite its evidence. Rows created before receipts existed use one best-effort article per persisted outlet, never an article newer than the summary, and the UI labels that reconstruction as approximate.
 
-Publishing requires an explicit operator choice: either `--reviewed-by <name>` (which records `reviewed_at` and `reviewed_by`) or `--unreviewed` (which keeps the visible unreviewed state). Running the publish command alone never implies editorial review.
+The worker publishes automatically. The article header links the AI disclosure to `/methodik#ki`. The manual publish script is a repair tool for unpublished versions.
 
 ## Annotation anchoring
 
