@@ -9,8 +9,8 @@
   "dependencies": {
     "@kebab/db": "workspace:*",
     "@kebab/env": "workspace:*",
-    "better-auth": "^1.6.14",
-    "nodemailer": "^8.0.10"
+    "better-auth": "^1.6.35",
+    "nodemailer": "^10.6.7"
   },
   "devDependencies": {
     "@types/nodemailer": "^8.0.0"

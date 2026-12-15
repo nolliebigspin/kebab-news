@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
@@ -10,6 +11,8 @@ const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 export default defineConfig({
   resolve: {
     alias: {
+      // Resolve the test mock and the worker import to the same Bun workspace dependency.
+      "rss-parser": createRequire(r("./apps/worker/package.json")).resolve("rss-parser"),
       "@kebab/env": r("./packages/env/src/index.ts"),
       "@kebab/db": r("./packages/db/src/index.ts"),
       // Subpath exports first: the bare "@kebab/core" key would otherwise
@@ -22,11 +25,6 @@ export default defineConfig({
       "@kebab/auth": r("./packages/auth/src/index.ts"),
       "@": r("./apps/web"),
     },
-    // The worker has a nested node_modules symlink for rss-parser; without
-    // deduping, vi.mock("rss-parser") keys a different physical path than the
-    // copy ingest.ts resolves, so the mock silently misses and the real feed
-    // fetch runs. Force one canonical module identity.
-    dedupe: ["rss-parser"],
   },
   test: {
     environment: "node",
