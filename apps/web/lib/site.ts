@@ -11,7 +11,7 @@ export const SITE = {
   tagline: "We wrapped the news.",
   claim: "Viele Quellen. Eine verständliche Zusammenfassung.",
   description:
-    "kebab.news bündelt Berichte vieler deutschsprachiger Medien zu einem Thema und zeigt, was belegt ist, was offen bleibt und wo Medien unterschiedlich rahmen.",
+    "kebab.news ist ein Werkzeug für den Quellenvergleich. Vergleiche Berichte zum selben Ereignis und prüfe, wo sie übereinstimmen und wo sie sich widersprechen.",
   locale: "de_DE",
   language: "de",
 } as const;

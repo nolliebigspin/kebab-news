@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -23,7 +24,7 @@ export default async function ImpressumPage() {
 
       <div className="space-y-8 text-[1.0625rem] text-ink leading-relaxed">
         <section>
-          <h2 className="mb-2 font-display text-xl">{t("tmg_heading")}</h2>
+          <h2 className="mb-2 font-display text-xl">{t("ddg_heading")}</h2>
           <p className="text-ink-soft">
             {t("operator_name")} ({t("operator_form")})
             <br />
@@ -63,6 +64,12 @@ export default async function ImpressumPage() {
           <h2 className="mb-2 font-display text-xl">{t("moderation_heading")}</h2>
           <p className="text-ink-soft">{t("moderation_body")}</p>
         </section>
+        <Link
+          href="/datenschutz"
+          className="block text-brand-ink underline underline-offset-2 hover:text-ink"
+        >
+          {t("privacy_link")}
+        </Link>
       </div>
     </Container>
   );

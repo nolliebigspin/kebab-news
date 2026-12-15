@@ -12,7 +12,7 @@ import { formatDate } from "@/lib/format";
 export type PublicComment = {
   id: string;
   content: string;
-  userId: string;
+  isOwn: boolean;
   authorName: string;
   parentId: string | null;
   createdAt: string;
@@ -23,11 +23,11 @@ export type PublicComment = {
 export function CommentsSection({
   summaryId,
   comments,
-  currentUserId,
+  isAuthenticated,
 }: {
   summaryId: string;
   comments: PublicComment[];
-  currentUserId?: string;
+  isAuthenticated: boolean;
 }) {
   const t = useTranslations("story.comments");
   const router = useRouter();
@@ -94,7 +94,7 @@ export function CommentsSection({
         </label>
       </div>
 
-      {currentUserId ? (
+      {isAuthenticated ? (
         <form onSubmit={submit} className="mt-6 rounded-2xl bg-bg-warm p-4">
           <label htmlFor="new-comment" className="sr-only">
             {t("comment_label")}
@@ -136,7 +136,9 @@ export function CommentsSection({
               className={`border-line-soft border-t pt-5 ${comment.parentId ? "ml-4 border-l-2 border-l-brand-wash pl-4 sm:ml-10" : ""}`}
             >
               <header className="flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-mute text-sm">
-                <span className="font-semibold text-ink">{comment.authorName}</span>
+                <span className="font-semibold text-ink">
+                  {comment.authorName || t("anonymous")}
+                </span>
                 <time dateTime={comment.createdAt}>
                   {formatDate(comment.createdAt, "datetime")}
                 </time>
@@ -145,7 +147,7 @@ export function CommentsSection({
               <p className="mt-2 whitespace-pre-wrap text-[0.9375rem] leading-relaxed">
                 {comment.content}
               </p>
-              {currentUserId && (
+              {isAuthenticated && (
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-ink-mute text-sm">
                   <button
                     type="button"
@@ -172,7 +174,7 @@ export function CommentsSection({
                   >
                     <FiMessageCircle aria-hidden /> {t("reply")}
                   </button>
-                  {comment.userId === currentUserId ? (
+                  {comment.isOwn ? (
                     <>
                       <button
                         type="button"

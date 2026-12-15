@@ -119,16 +119,19 @@ export async function reportComment(
     });
 }
 
-export async function listComments(summaryId: string, sort: CommentSort = "newest") {
+export async function listComments(
+  summaryId: string,
+  viewerId?: string,
+  sort: CommentSort = "newest"
+) {
   const helpfulCount = sql<number>`count(${commentHelpfulVotes.id})::int`;
   return db
     .select({
       id: comments.id,
       content: comments.content,
-      userId: comments.userId,
+      isOwn: viewerId ? sql<boolean>`${comments.userId} = ${viewerId}` : sql<boolean>`false`,
       authorName: user.name,
       parentId: comments.parentId,
-      moderationStatus: comments.moderationStatus,
       createdAt: comments.createdAt,
       updatedAt: comments.updatedAt,
       helpfulCount,

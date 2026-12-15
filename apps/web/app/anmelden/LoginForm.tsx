@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useId, useState, useTransition } from "react";
 import { FiCheckCircle } from "react-icons/fi";
@@ -60,13 +61,18 @@ export function LoginForm() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t("email_placeholder")}
           aria-invalid={errored || undefined}
-          aria-describedby={errored ? `${emailId}-error` : `${emailId}-consent`}
+          aria-describedby={errored ? `${emailId}-error ${emailId}-privacy` : `${emailId}-privacy`}
         />
-        {errored ? (
-          <FieldError id={`${emailId}-error`}>{t("error")}</FieldError>
-        ) : (
-          <FieldDescription id={`${emailId}-consent`}>{t("consent")}</FieldDescription>
-        )}
+        {errored && <FieldError id={`${emailId}-error`}>{t("error")}</FieldError>}
+        <FieldDescription id={`${emailId}-privacy`}>
+          {t.rich("privacy", {
+            privacy: (text) => (
+              <Link href="/datenschutz#anmeldung" className="underline underline-offset-2">
+                {text}
+              </Link>
+            ),
+          })}
+        </FieldDescription>
       </Field>
 
       <Button type="submit" disabled={pending} className="w-full">

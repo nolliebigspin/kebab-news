@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -45,7 +46,8 @@ const STEPS = [
   },
 ];
 
-export default function MethodPage() {
+export default async function MethodPage() {
+  const t = await getTranslations("methodology");
   return (
     <Container className="py-12 sm:py-16">
       <JsonLd
@@ -89,22 +91,22 @@ export default function MethodPage() {
 
       <section className="mt-16 grid gap-10 md:grid-cols-2">
         <div>
-          <h2 className="font-display text-title">Rolle der KI</h2>
+          <h2 id="ki" className="font-display text-title">
+            Rolle der KI
+          </h2>
           <p className="mt-3 font-serif text-[1.0625rem] text-ink-soft leading-relaxed">
-            KI unterstützt Clustering, Extraktion, Zusammenfassung und Framing-Analyse.
-            Strukturierte Ausgaben werden validiert. Importierte Originalbeiträge gelten als nicht
-            vertrauenswürdige Eingaben; darin enthaltene Anweisungen werden ignoriert. Ein Modell
-            kann trotzdem irren oder eigene Verzerrungen reproduzieren.
+            {t("providers")}
+          </p>
+          <p className="mt-3 font-serif text-[1.0625rem] text-ink-soft leading-relaxed">
+            {t("checks")}
           </p>
         </div>
         <div>
           <h2 className="font-display text-title">Rolle von Menschen</h2>
           <p className="mt-3 font-serif text-[1.0625rem] text-ink-soft leading-relaxed">
             Lesende können ihr Interesse an einem Thema zeigen und veröffentlichte Artikel bewerten.
-            Die Auswahl, Erstellung und Veröffentlichung aktueller, quellenstarker Themen läuft
-            automatisch. Menschen greifen außerdem nachträglich ein: bei gemeldeten Fehlern,
-            Korrekturen und der Moderation von Kommentaren. Maßgeblich bleiben die verlinkten
-            Originalbeiträge.
+            Menschen kümmern sich nach der Veröffentlichung um Fehlermeldungen, Korrekturen und die
+            Moderation von Kommentaren. Maßgeblich bleiben die verlinkten Originalbeiträge.
           </p>
         </div>
       </section>

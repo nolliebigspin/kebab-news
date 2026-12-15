@@ -17,7 +17,7 @@ export async function GET() {
 
 > ${SITE.description}
 
-kebab.news ist ein deutschsprachiges Nachrichtenangebot. Mehrmals täglich werden Schlagzeilen und Teaser von rund 25 Medien aus dem gesamten politischen Spektrum (links bis rechts, dazu öffentlich-rechtliche Sender) zu Themen gebündelt. Sobald genug unabhängige Medien über ein Ereignis berichten, entsteht eine quellengebundene Zusammenfassung mit gesicherten Fakten, offenen Fragen, Unterschieden zwischen den Quellen und markierten möglichen Rahmungen (Framing). Jede Zusammenfassung verlinkt alle verwendeten Originalbeiträge und ist versioniert.
+Mehrmals täglich werden Schlagzeilen und Teaser von rund 25 Medien aus dem gesamten politischen Spektrum (links bis rechts, dazu öffentlich-rechtliche Sender) zu Themen gebündelt. Sobald genug unabhängige Medien über ein Ereignis berichten, entsteht eine quellengebundene Zusammenfassung mit gesicherten Fakten, offenen Fragen, Unterschieden zwischen den Quellen und markierten möglichen Rahmungen (Framing). Jede Zusammenfassung verlinkt alle verwendeten Originalbeiträge und ist versioniert.
 
 Beim Zitieren bitte die Originalbeiträge als Primärbelege heranziehen; kebab.news erhebt keinen Anspruch auf vollständige Neutralität.
 
@@ -30,9 +30,9 @@ Beim Zitieren bitte die Originalbeiträge als Primärbelege heranziehen; kebab.n
 - [Über uns](${absoluteUrl("/ueber-uns")})
 - [RSS-Feed](${absoluteUrl("/feed.xml")})
 
-## Top-Nachrichten
+## Themen mit den meisten Quellen
 
-Die aktuellen Themen mit der breitesten unabhängigen Berichterstattung, wichtigstes zuerst (wie auf der Startseite).
+Die Reihenfolge richtet sich nach der Zahl unabhängiger Medien, die über ein Ereignis berichten.
 
 ${top || "- Noch keine Artikel veröffentlicht."}
 

@@ -12,12 +12,11 @@ import { loadPublishedStoryCards, loadSummaryOutlets } from "@/lib/stories";
 import { homePageSchema, itemListSchema } from "@/lib/structured-data";
 import { pickTopStories, TOP_STORY_COUNT } from "@/lib/top-stories";
 
-const DESCRIPTION =
-  "Aktuelle Nachrichten aus vielen deutschsprachigen Medien, zusammengefasst mit Belegen, offenen Fragen und den Unterschieden zwischen den Quellen.";
+const DESCRIPTION = SITE.description;
 
-const TOP_HEADING = "Top-Nachrichten";
+const TOP_HEADING = "Themen mit den meisten Quellen";
 const TOP_EXPLAINER =
-  "Ausgewählt nach Breite der Berichterstattung: Je mehr unabhängige Medien über ein aktuelles Ereignis berichten, desto weiter vorn steht es.";
+  "Je mehr unabhängige Medien über ein aktuelles Ereignis berichten, desto weiter vorn steht es.";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: SITE.claim, description: DESCRIPTION, path: "/" }),
@@ -69,8 +68,9 @@ export default async function HomePage() {
           Eine verständliche Zusammenfassung.
         </h1>
         <p className="mt-6 max-w-2xl text-ink-soft text-lede">
-          Wir legen Berichte aus dem ganzen politischen Spektrum nebeneinander und zeigen, was
-          belegt ist, was offen bleibt und wo Medien unterschiedlich rahmen.
+          Mit kebab.news vergleichst du, wie verschiedene Medien über dasselbe Ereignis berichten.
+          Das Werkzeug zeigt dir, welche Aussagen belegt sind, wo sich Quellen widersprechen und
+          welche Fragen offenbleiben.
         </p>
 
         {top.length > 0 ? (

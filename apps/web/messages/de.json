@@ -24,13 +24,13 @@
     "send_link": "Anmeldelink senden",
     "sending": "Wird gesendet …",
     "link_sent_title": "Prüfe dein Postfach",
-    "link_sent_body": "Wir haben dir einen Anmeldelink an {email} geschickt. Öffne ihn auf diesem Gerät, um angemeldet zu werden. Der Link ist nur kurze Zeit gültig.",
+    "link_sent_body": "Wir haben dir einen Anmeldelink an {email} geschickt. Du kannst ihn innerhalb von fünf Minuten einmal öffnen.",
     "error": "Das hat nicht geklappt. Bitte prüfe die Adresse und versuche es erneut.",
-    "consent": "Mit dem Anmelden stimmst du zu, dass wir deine E-Mail-Adresse zur Verwaltung deines Kontos speichern. Details in der Datenschutzerklärung.",
     "account_title": "Konto",
     "account_email_label": "Angemeldet als",
     "logout": "Abmelden",
-    "toast_logged_in": "Erfolgreich angemeldet."
+    "toast_logged_in": "Erfolgreich angemeldet.",
+    "privacy": "Wir nutzen deine E-Mail-Adresse für den Anmeldelink und dein Konto. Mehr dazu in der <privacy>Datenschutzerklärung</privacy>."
   },
   "footer": {
     "claim": "Viele Quellen. Eine verständliche Zusammenfassung. Alle Unterschiede transparent.",
@@ -128,7 +128,15 @@
       }
     },
     "source_count": "{count, plural, one {# Quelle} other {# Quellen}}",
+    "ai_label": "KI-generiert",
     "corrected": "korrigiert"
+  },
+  "methodology": {
+    "providers": "Mit Voyage AI ermitteln wir, wie ähnlich sich Schlagzeilen und Kurztexte inhaltlich sind. So können wir Beiträge zum selben Ereignis gruppieren. Google Gemini vergleicht die Aussagen der Quellen, markiert mögliche sprachliche Rahmungen und erstellt die Zusammenfassungen.",
+    "checks": "Unsere Software prüft unter anderem, ob Zitate in den Quelltexten vorkommen. Die Zusammenfassungen erscheinen automatisch ohne vorherige redaktionelle Prüfung. Die KI kann Fakten verwechseln oder wichtige Zusammenhänge übersehen."
+  },
+  "articleOrigin": {
+    "notice": "KI-generiert · Zur Methodik"
   },
   "story": {
     "rating": {
@@ -192,7 +200,7 @@
       "sort_helpful": "Hilfreichste",
       "comment_label": "Kommentar",
       "placeholder": "Sachlich ergänzen …",
-      "limit": "Nur Text, höchstens 2.000 Zeichen",
+      "limit": "Öffentlich sichtbar · höchstens 2.000 Zeichen",
       "submit": "Veröffentlichen",
       "login": "Melde dich an",
       "login_suffix": ", um mitzudiskutieren. Lesen ist ohne Konto möglich.",
@@ -214,12 +222,12 @@
       "delete_confirm": "Kommentar wirklich löschen?",
       "deleted": "Kommentar gelöscht.",
       "report_reason": "Unangemessener oder irreführender Inhalt",
-      "reported": "Kommentar gemeldet."
+      "reported": "Kommentar gemeldet.",
+      "anonymous": "Leser:in"
     }
   },
   "impressum": {
     "page_title": "Impressum",
-    "tmg_heading": "Angaben gemäß § 5 DDG",
     "operator_name": "Alec Winter",
     "operator_form": "Einzelunternehmen",
     "operator_street": "Blumenau 89",
@@ -232,28 +240,47 @@
     "responsible_heading": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
     "responsible_body": "Alec Winter, Anschrift wie oben.",
     "ai_heading": "Hinweis zu KI-generierten Inhalten",
-    "ai_body": "Artikel entstehen automatisiert auf Basis öffentlich zugänglicher Schlagzeilen und Teaser. KI-Ausgaben ersetzen keine eigene Prüfung; die verwendeten Originalbeiträge sind unter jedem Artikel verlinkt.",
+    "ai_body": "kebab.news ist ein Werkzeug für den Quellenvergleich. Eine KI fasst öffentlich zugängliche Schlagzeilen und Kurztexte zusammen. Die Veröffentlichung erfolgt automatisch, ohne vorherige redaktionelle Prüfung. Die Originalbeiträge sind unter jedem Artikel verlinkt. Bitte melde Fehler über die oben genannte E-Mail-Adresse.",
     "moderation_heading": "Kontakt für Kommentarmoderation",
-    "moderation_body": "Verantwortlicher Ansprechpartner für Meldungen zu Kommentaren ist Alec Winter. Bitte nutze die oben genannte E-Mail-Adresse und füge den Link zum betroffenen Artikel bei."
+    "moderation_body": "Verantwortlicher Ansprechpartner für Meldungen zu Kommentaren ist Alec Winter. Bitte nutze die oben genannte E-Mail-Adresse und füge den Link zum betroffenen Artikel bei.",
+    "ddg_heading": "Angaben gemäß § 5 DDG",
+    "privacy_link": "Zur Datenschutzerklärung"
   },
   "datenschutz": {
     "page_title": "Datenschutzerklärung",
-    "intro_heading": "Überblick",
-    "intro_body": "Diese Website verarbeitet so wenig personenbezogene Daten wie möglich. Es gibt kein werbebasiertes Tracking. Für Bewertungen und Kommentare kannst du ein Konto mit deiner E-Mail-Adresse anlegen; dabei wird ein technisch notwendiges Sitzungs-Cookie gesetzt.",
-    "controller_heading": "Verantwortlicher",
-    "controller_body": "Verantwortlich für die Datenverarbeitung auf dieser Website ist Alec Winter, Blumenau 89, 22089 Hamburg, Deutschland. Kontakt: contact@awinter.dev. Die vollständigen Angaben finden sich im Impressum.",
-    "hosting_heading": "Hosting (Vercel)",
-    "hosting_body": "Die Website wird bei der Vercel Inc. gehostet, mit Datenverarbeitung in der Europäischen Union. Beim Aufruf werden technisch notwendige Server-Logs (u. a. IP-Adresse, Zeitpunkt der Anfrage, abgerufene Ressource, übermittelte Datenmenge, Referrer und User-Agent) verarbeitet, um den Betrieb, die Sicherheit und die Stabilität der Website zu gewährleisten. Rechtsgrundlage ist das berechtigte Interesse an einem sicheren und funktionsfähigen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Mit Vercel besteht ein Vertrag zur Auftragsverarbeitung.",
-    "database_heading": "Datenbank (Neon)",
-    "database_body": "Inhaltsdaten der Anwendung werden in einer Postgres-Datenbank des Anbieters Neon gespeichert. Personenbezogene Daten entstehen in Form der unten beschriebenen Konto-, Bewertungs- und Kommentardaten. Mit Neon ist vor dem öffentlichen Betrieb der konkrete Verarbeitungsort und Vertrag zur Auftragsverarbeitung zu verifizieren.",
-    "analytics_heading": "Reichweitenmessung (Vercel Analytics)",
-    "analytics_body": "Zur Reichweitenmessung nutzen wir Vercel Analytics in der cookielosen Variante. Es werden keine Cookies gesetzt und keine geräteübergreifenden Profile gebildet; die Auswertung erfolgt aggregiert. Rechtsgrundlage ist das berechtigte Interesse an einer datensparsamen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO).",
-    "account_heading": "Konto & Anmeldung",
-    "account_body": "Für Bewertungen und Kommentare legst du ein Konto mit deiner E-Mail-Adresse an. Die Anmeldung erfolgt passwortlos über einen einmaligen Anmeldelink. Gespeichert werden E-Mail-Adresse und technische Sitzungsdaten. Das notwendige Sitzungs-Cookie dient ausschließlich der Anmeldung. Den Versand übernimmt ein E-Mail-Dienstleister als Auftragsverarbeiter. Du kannst die Löschung deines Kontos über die im Impressum genannte Kontaktadresse verlangen.",
-    "voting_heading": "Bewertungen und Kommentare",
-    "voting_body": "Qualitätsbewertungen und Kommentare werden deinem Konto zugeordnet, damit pro Zusammenfassung nur eine aktive Bewertung gilt und du eigene Kommentare bearbeiten oder löschen kannst. Share-Aktionen werden nur inhaltsbezogen nach Kanal gespeichert, ohne Konto-, IP- oder User-Agent-Zuordnung.",
+    "updated": "Stand vom 15. Dezember 2026",
+    "intro": "Du kannst mit kebab.news ohne Konto Quellen vergleichen und Zusammenfassungen lesen. Wir messen die Reichweite ohne Analyse-Cookies. Für Kommentare und Bewertungen brauchst du ein Konto.",
+    "controller_heading": "Wer verantwortlich ist",
+    "controller_body": "{name}, {street}, {city}, {country}. Du erreichst uns unter <mail>{email}</mail>. Weitere Angaben findest du im <legal>Impressum</legal>.",
+    "hosting_heading": "Hosting und Serverprotokolle",
+    "hosting_body": "Vercel Inc. (USA) hostet unsere Website. Für die serverseitigen Funktionen der Website haben wir Frankfurt am Main, Deutschland (EU), als Ausführungsregion festgelegt. Vercel nimmt Anfragen über ein weltweites Netzwerk entgegen und liefert darüber zum Beispiel Schriften und Bilder aus.",
+    "logs_body": "Beim Aufruf verarbeitet Vercel unter anderem IP-Adresse, Zeitpunkt, angeforderte URL samt Suchparametern, Browserangaben und Antwortstatus. Wir nutzen technische Protokolle zur Fehlersuche und zur Abwehr von Missbrauch. Das ist unser berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO. Im regulären Pro-Tarif sind Laufzeitprotokolle einen Tag lang abrufbar. Für die Untersuchung von Sicherheitsvorfällen können Daten länger erforderlich sein.",
+    "transfers_body": "Auch bei einer EU-Funktionsregion kann Vercel Daten in den USA verarbeiten. Mit Vercel besteht ein Vertrag zur Auftragsverarbeitung. Für erfasste Übermittlungen beruft sich Vercel auf den EU-US-Datenschutzrahmen und sieht ergänzend EU-Standardvertragsklauseln vor. Einzelheiten stehen im <dpa>Vertrag von Vercel</dpa>. Eine Kopie der einschlägigen Garantien kannst du bei uns anfordern.",
+    "database_heading": "Datenbank und Sicherungskopien",
+    "database_body": "Wir betreiben unsere PostgreSQL-Datenbank und ihre Sicherungskopien auf einem eigenen Server bei der Hetzner Online GmbH in Nürnberg, Deutschland. Dort speichern wir Artikel und die unten beschriebenen Konto- und Interaktionsdaten. Gelöschte Daten können in Sicherungskopien verbleiben, bis die jeweilige Sicherung im regulären Wechsel überschrieben wird.",
+    "account_heading": "Konto und Anmeldelink",
+    "account_body": "Wenn du einen Anmeldelink anforderst, übermitteln wir deine E-Mail-Adresse und den Link an Brevo (Sendinblue SAS, Frankreich). Brevo verarbeitet auch Versandzeitpunkt und Zustellstatus. Je nach Einstellung können Nachrichteninhalte, Öffnungen und Klicks in den Versandprotokollen stehen. Ohne eigene Löschregel kann Brevo diese Protokolle unbefristet speichern.",
+    "session_body": "Der Link gilt einmalig für fünf Minuten. Bei der ersten erfolgreichen Anmeldung legen wir ein Konto mit E-Mail-Adresse, Bestätigungsstatus, interner Kennung, Rolle und Zeitstempeln an. Für die Anmeldung setzen wir ein erforderliches Sitzungs-Cookie. Die Sitzung gilt sieben Tage und kann sich bei Nutzung verlängern. Beim Abmelden endet sie. Abgelaufene Sitzungen und Anmeldenachweise entfernt der nächste erfolgreiche Bereinigungslauf.",
+    "deletion_body": "Die E-Mail-Adresse ist für das Konto erforderlich. Rechtsgrundlage für Konto und Anmeldung ist Art. 6 Abs. 1 lit. b DSGVO, für das notwendige Cookie gilt § 25 Abs. 2 Nr. 2 TDDDG. Wir speichern dein Konto, bis es gelöscht wird. Schreibe zur Löschung an <mail>{email}</mail>.",
+    "theme_heading": "Hell- und Dunkelmodus",
+    "theme_body": "Standardmäßig folgen wir der Einstellung deines Geräts. Wählst du ein Farbschema, merkt sich dein Browser die Auswahl im lokalen Speicher unter „theme“, bis du sie änderst oder die Websitedaten löschst. So können wir die gewünschte Darstellung beibehalten (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. f DSGVO).",
+    "comments_heading": "Kommentare, Bewertungen und Meldungen",
+    "comments_body": "Kommentare und Antworten sind mit Text, Zeitpunkt und gegebenenfalls Anzeigename öffentlich. Wir verknüpfen sie intern mit deinem Konto, damit du sie bearbeiten und löschen kannst. Beim Löschen entfernen wir den Text. Der Datensatz mit Kontozuordnung, Löschzeitpunkt und Bezug zu Antworten bleibt erhalten.",
+    "voting_body": "Wir speichern Themenstimmen, Artikelbewertungen samt gewähltem Grund und „Hilfreich“-Stimmen pro Konto. Artikelbewertungen und „Hilfreich“-Stimmen kannst du zurücknehmen. Diese Funktionen stellen wir auf deinen Wunsch bereit (Art. 6 Abs. 1 lit. b DSGVO).",
+    "reports_body": "Bei einer Meldung speichern wir zur Moderation die Kennungen des Kommentars und des meldenden Kontos sowie Grund, Zeitpunkt und Bearbeitungsstatus. Unser berechtigtes Interesse ist der Schutz der Diskussion vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO). Kontobezogene Beiträge, Stimmen und Meldungen entfallen spätestens mit der Löschung des jeweiligen Kontos aus der aktiven Datenbank.",
+    "share_heading": "Teilen und externe Links",
+    "share_body": "Beim Teilen oder Kopieren eines Artikellinks zählen wir Artikel, Kanal und Zeitpunkt, um die Nutzung der Funktion zu verstehen (Art. 6 Abs. 1 lit. f DSGVO). Der Eintrag enthält weder Kontokennung noch IP-Adresse oder Browserkennung. Öffnest du eine externe Quelle oder einen Teilen-Link, erhält der jeweilige Anbieter deine Anfrage und beim Teilen gegebenenfalls Titel und Artikellink.",
+    "analytics_heading": "Reichweitenmessung ohne Analyse-Cookies",
+    "analytics_body": "Mit Vercel Web Analytics erfahren wir, welche Inhalte gelesen werden. Wir beschränken die Messung auf öffentliche Leseseiten. Anmeldung, Redaktion, Impressum und Datenschutz sind ausgenommen. Aus der gemeldeten Seitenadresse entfernen wir Suchparameter und Sprungmarken. Das betrifft die Reichweitenmessung. Für den eigentlichen Seitenaufruf erhält der Server die angeforderte URL.",
+    "analytics_details": "Vercel verarbeitet unter anderem Seitenpfad, Zeitpunkt, Herkunftsseite, ungefähren Standort sowie Browser- und Gerätetyp. Ein aus Anfragedaten berechneter Hash unterscheidet Besuche für bis zu 24 Stunden. Dafür werden keine Analyse-Cookies gesetzt. Die zusammengefassten Berichte sind im regulären Pro-Tarif für zwölf Monate verfügbar. Vercel kann die Daten länger aufbewahren. Unser berechtigtes Interesse ist die Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO). <analytics>Informationen zur Messung bei Vercel</analytics>",
+    "editorial_heading": "Wenn du in einem Artikel vorkommst",
+    "editorial_body": "Für unseren Quellenvergleich verarbeiten wir öffentlich zugängliche Schlagzeilen und Kurztexte. Darin können Namen oder Angaben zu Personen stehen. Wir übermitteln diese Texte zur Gruppierung an Voyage AI und zur Analyse und Zusammenfassung an Google Gemini. Angaben aus den Quellen können in unserem öffentlichen Artikelarchiv erscheinen. Wenn dich ein Artikel betrifft oder du eine Korrektur anregen möchtest, schreibe uns mit dem Link zum Artikel an <mail>{email}</mail>.",
+    "contact_heading": "Wenn du uns schreibst",
+    "contact_body": "Wir verarbeiten deine Absenderadresse und den Inhalt deiner Nachricht, um dein Anliegen zu bearbeiten. Wir bewahren den Schriftwechsel auf, solange dies zur Klärung oder aufgrund gesetzlicher Pflichten erforderlich ist. Je nach Anliegen gilt Art. 6 Abs. 1 lit. b, c oder f DSGVO. Unser berechtigtes Interesse ist die Beantwortung deiner Anfrage.",
     "rights_heading": "Deine Rechte",
-    "rights_body": "Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung, ein Widerspruchsrecht gegen Verarbeitungen auf Grundlage berechtigten Interesses sowie ein Recht auf Datenübertragbarkeit. Außerdem steht dir ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu. Wende dich für die Wahrnehmung deiner Rechte an die im Impressum genannte Kontaktadresse."
+    "rights_body": "Du kannst Auskunft und Berichtigung, unter den gesetzlichen Voraussetzungen auch Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Schreibe dazu an <mail>{email}</mail>. Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, etwa beim <authority>Hamburgischen Beauftragten für Datenschutz und Informationsfreiheit</authority>.",
+    "objection_heading": "Dein Widerspruchsrecht",
+    "objection_body": "Wenn wir Daten aufgrund berechtigter Interessen verarbeiten, kannst du aus Gründen deiner besonderen Situation jederzeit widersprechen (Art. 21 DSGVO). Schreibe an <mail>{email}</mail>. Wir beenden die betreffende Verarbeitung, es sei denn, wir benötigen die Daten für Rechtsansprüche oder können zwingende schutzwürdige Gründe nachweisen, die deine Interessen und Rechte überwiegen."
   },
   "sources": {
     "primary": "Primärquelle",
