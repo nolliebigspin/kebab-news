@@ -58,8 +58,8 @@ export async function POST(request: Request) {
     }
     await reportComment(input.commentId, session.user.id, input.reason);
     return NextResponse.json({ ok: true });
-  } catch (error) {
-    console.error("[comments] mutation failed", error);
+  } catch {
+    console.error("[comments] mutation failed");
     return NextResponse.json({ ok: false, error: "invalid_comment" }, { status: 400 });
   }
 }

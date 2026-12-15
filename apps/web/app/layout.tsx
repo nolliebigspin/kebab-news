@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
@@ -7,6 +6,7 @@ import { Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LoginToast } from "@/components/LoginToast";
+import { PublicAnalytics } from "@/components/PublicAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
@@ -18,14 +18,14 @@ import "./globals.css";
 
 // Headlines + UI: a grotesk drawn for news publishing.
 const grotesk = Schibsted_Grotesk({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   variable: "--font-schibsted",
   display: "swap",
 });
 
 // Reading face for summaries and article prose (optical sizes).
 const serif = Source_Serif_4({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   variable: "--font-source-serif",
   display: "swap",
   axes: ["opsz"],
@@ -71,14 +71,21 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [messages, session] = await Promise.all([getMessages(), getSession()]);
+  // Do not serialize server-only legal copy and operator details on every route.
+  const [{ header, auth, radar, articles, story, sources, carousel }, session] = await Promise.all([
+    getMessages(),
+    // Only the header falls back to signed-out. Protected routes authorize separately.
+    getSession().catch(() => null),
+  ]);
 
   return (
     <html lang="de" suppressHydrationWarning className={`${grotesk.variable} ${serif.variable}`}>
       <body className="flex min-h-dvh flex-col antialiased">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <ThemeProvider>
-          <NextIntlClientProvider messages={messages}>
+          <NextIntlClientProvider
+            messages={{ header, auth, radar, articles, story, sources, carousel }}
+          >
             {/* Skip link: first focusable element (WCAG 2.4.1). */}
             <a
               href="#main"
@@ -98,7 +105,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </Suspense>
           </NextIntlClientProvider>
         </ThemeProvider>
-        <Analytics />
+        <PublicAnalytics />
       </body>
     </html>
   );

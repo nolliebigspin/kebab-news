@@ -47,8 +47,8 @@ export async function POST(request: Request) {
   let result: Awaited<ReturnType<typeof recordVote>>;
   try {
     result = await recordVote(storyId, userId);
-  } catch (error) {
-    console.error("[vote] recordVote failed", error);
+  } catch {
+    console.error("[vote] recordVote failed");
     return NextResponse.json({ ok: false, error: "story_not_found" }, { status: 404 });
   }
 

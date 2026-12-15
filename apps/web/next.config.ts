@@ -9,9 +9,40 @@ import createNextIntlPlugin from "next-intl/plugin";
 config({ path: "../../.env.local", quiet: true });
 config({ path: "../../.env", quiet: true });
 
+// Vercel hides sensitive production values. Report the TLS configuration
+// during deployment without printing a URL, credentials or other DB details.
+if (process.env.VERCEL === "1" && process.env.DATABASE_URL) {
+  const params = URL.canParse(process.env.DATABASE_URL)
+    ? new URL(process.env.DATABASE_URL).searchParams
+    : new URLSearchParams();
+  if (params.get("sslmode") !== "verify-full" && params.get("sslrootcert") !== "system") {
+    console.warn(
+      "[database] Check TLS before launch. Expected sslmode=verify-full for the external PostgreSQL connection."
+    );
+  }
+}
+
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
+          },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   // Node-only server libraries kept out of the bundle (required at runtime).
   //
   // kysely is here even though we never use it: better-auth's core depends on
