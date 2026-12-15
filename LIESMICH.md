@@ -12,7 +12,7 @@ Es wird nicht von Journalisten betrieben und ist keine Publikation. Es ist ein W
 
 Wir versprechen keine Wahrheit. Das Werkzeug bietet **eine konsistente, neutral formulierte Fassung jeder Geschichte** plus die vollständige Originalberichterstattung der Outlets darunter. Wenn die Fassung anders klingt als das, was taz, FAZ oder Welt geschrieben haben, kannst du das mit einem Klick prüfen — maßgeblich sind die verlinkten Originale.
 
-Jeder erzeugte Artikel trägt einen sichtbaren Hinweis: *„KI-generierte Zusammenfassung. Ungeprüft."*
+Der Artikelkopf kennzeichnet die KI-Erstellung und verlinkt auf die Methodik. Die Veröffentlichung erfolgt automatisch.
 
 > *Neutralität durch Umschreiben. Transparenz durch Quellenangabe.*
 
@@ -42,12 +42,12 @@ Jeder erzeugte Artikel hat unterhalb der Umschreibung einen „Quellen"-Bereich 
 - **Framework:** [Next.js](https://nextjs.org/) (App Router, TypeScript)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
 - **Sprache:** [next-intl](https://next-intl.dev/) — vorerst nur Deutsch; die Infrastruktur bleibt, damit später weitere Sprachen ergänzt werden können
-- **Datenbank:** [Neon](https://neon.tech/) Postgres + [Drizzle ORM](https://orm.drizzle.team/) + `pgvector`
-- **Geplante Jobs:** Vercel Cron
+- **Datenbank:** PostgreSQL auf einem eigenen Hetzner-Server in Nürnberg + [Drizzle ORM](https://orm.drizzle.team/) + `pgvector`
+- **Geplante Jobs:** Bun-Worker in Dokploy
 - **KI — Embeddings:** [Voyage AI](https://www.voyageai.com/) (`voyage-3-lite`, 512 Dimensionen) fürs Clustern
 - **KI — Framing-Annotation:** [Gemini](https://ai.google.dev/) (`gemini-3.5-flash-lite`, pro Thema gebündelt)
 - **KI — Artikelgenerierung:** [Gemini](https://ai.google.dev/) (`gemini-3.6-flash`)
-- **Hosting:** [Vercel](https://vercel.com/)
+- **Hosting:** [Vercel](https://vercel.com/) mit Frankfurt als konfigurierter Funktionsregion. [Datenschutz und Betrieb](docs/datenschutz-check.md)
 - **Werkzeuge:** [Bun](https://bun.sh/) (verwaltet über [mise](https://mise.jdx.dev/)), [Biome](https://biomejs.dev/), [Vitest](https://vitest.dev/)
 
 Versionen stehen in `package.json` / `mise.toml` — nicht in diesem README.
@@ -66,8 +66,8 @@ Operator-Befehle (v1 ist absichtlich manuell):
 
 ```bash
 mise exec -- bun ingest:run                        # Feeds holen, einbetten, clustern
-mise exec -- bun rewrite:run --story SLUG          # neutralen Entwurf erzeugen (+ Quellen annotieren)
-mise exec -- bun rewrite:publish --story SLUG      # Entwurf live schalten
+mise exec -- bun rewrite:run --story SLUG          # Artikel erzeugen und veröffentlichen
+mise exec -- bun rewrite:publish --story SLUG      # unveröffentlichte Version nachträglich freigeben
 mise exec -- bun seed:outlets                      # idempotenter Upsert der Outlet-Liste
 mise exec -- bun db:reset                          # ingestete Daten löschen (verweigert Nicht-Dev-DBs)
 ```
