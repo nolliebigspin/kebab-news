@@ -8,8 +8,8 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderOgImage({
-    kicker: "Viele Quellen, von links bis rechts",
-    title: "Eine verständliche Zusammenfassung. Alle Unterschiede transparent.",
+    kicker: "Deutschsprachige Medien im Vergleich",
+    title: SITE.claim,
     covered: [...SPECTRUM],
   });
 }

@@ -19,8 +19,13 @@ const TOP_EXPLAINER =
   "Je mehr unabhängige Medien über ein aktuelles Ereignis berichten, desto weiter vorn steht es.";
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: SITE.claim, description: DESCRIPTION, path: "/" }),
-  // The homepage keeps the brand first: "kebab.news: Viele Quellen …"
+  ...pageMetadata({
+    title: SITE.claim,
+    description: DESCRIPTION,
+    path: "/",
+    // Give the updated card a distinct URL for social preview caches.
+    image: "/opengraph-image?v=schlagzeilen",
+  }),
   title: { absolute: `${SITE.name}: ${SITE.claim}` },
 };
 

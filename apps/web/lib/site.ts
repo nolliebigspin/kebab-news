@@ -9,9 +9,9 @@ export const SITE = {
   url: BASE_URL,
   github: GITHUB_URL,
   tagline: "We wrapped the news.",
-  claim: "Viele Quellen. Eine verständliche Zusammenfassung.",
+  claim: "Ein Thema. Viele Schlagzeilen.",
   description:
-    "kebab.news ist ein Werkzeug für den Quellenvergleich. Vergleiche Berichte zum selben Ereignis und prüfe, wo sie übereinstimmen und wo sie sich widersprechen.",
+    "Vergleiche, wie deutschsprachige Medien über dasselbe Ereignis berichten. Entdecke Unterschiede in der Wortwahl und prüfe die Originalquellen.",
   locale: "de_DE",
   language: "de",
 } as const;
