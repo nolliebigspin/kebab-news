@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { ArticleMeta } from "@/components/cards/ArticleCard";
 import { SourceSkewer, type SpectrumOutlet } from "@/components/lean/SourceSpectrum";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ export function FeatureCard({
   outlets: SpectrumOutlet[];
   animate?: boolean;
 }) {
+  const t = useTranslations("home");
   const headlineId = `feature-${article.id}`;
   return (
     <article
@@ -43,7 +45,7 @@ export function FeatureCard({
       </p>
 
       <div className="mt-8 border-line border-t pt-6">
-        <p className="mb-5 font-semibold text-ink text-sm">So haben die Lager berichtet</p>
+        <p className="mb-5 font-semibold text-ink text-sm">{t("coverage")}</p>
         <SourceSkewer outlets={outlets} animate={animate} />
       </div>
 
@@ -52,8 +54,8 @@ export function FeatureCard({
           size="lg"
           nativeButton={false}
           render={
-            <Link href={`/artikel/${article.slug}`} aria-describedby={headlineId}>
-              Artikel lesen
+            <Link href={`/themen/${article.slug}`} aria-describedby={headlineId}>
+              {t("compare")}
             </Link>
           }
         />
@@ -62,8 +64,8 @@ export function FeatureCard({
           variant="outline"
           nativeButton={false}
           render={
-            <Link href={`/themen/${article.slug}`} aria-describedby={headlineId}>
-              Originalbeiträge vergleichen
+            <Link href={`/artikel/${article.slug}`} aria-describedby={headlineId}>
+              {t("read")}
             </Link>
           }
         />

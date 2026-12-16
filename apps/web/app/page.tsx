@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { ArticleCard } from "@/components/cards/ArticleCard";
 import { FeatureCard } from "@/components/cards/FeatureCard";
 import { Container } from "@/components/layout/Container";
@@ -7,16 +8,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Carousel } from "@/components/ui/carousel";
 import { pageMetadata } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { CLAIM_LINES, SITE } from "@/lib/site";
 import { loadPublishedStoryCards, loadSummaryOutlets } from "@/lib/stories";
 import { homePageSchema, itemListSchema } from "@/lib/structured-data";
 import { pickTopStories, TOP_STORY_COUNT } from "@/lib/top-stories";
 
 const DESCRIPTION = SITE.description;
-
-const TOP_HEADING = "Themen mit den meisten Quellen";
-const TOP_EXPLAINER =
-  "Je mehr unabhängige Medien über ein aktuelles Ereignis berichten, desto weiter vorn steht es.";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -29,24 +26,16 @@ export const metadata: Metadata = {
   title: { absolute: `${SITE.name}: ${SITE.claim}` },
 };
 
-const STEPS = [
-  {
-    title: "Quellen sammeln",
-    body: "Dreimal täglich lesen wir Schlagzeilen und Teaser von 25 deutschsprachigen Medien, von links bis öffentlich-rechtlich.",
-  },
-  {
-    title: "Zu Themen bündeln",
-    body: "Berichte über dasselbe Ereignis landen auf einem Spieß. So wird sichtbar, wer berichtet und wer schweigt.",
-  },
-  {
-    title: "Transparent zusammenfassen",
-    body: "Sobald genug unabhängige Medien berichten, entsteht ein Artikel: was belegt ist, was offen bleibt, wo Quellen sich widersprechen.",
-  },
-];
+const STEPS = ["sources", "headlines", "evidence"] as const;
 
 export default async function HomePage() {
   // Enough candidates to rank the top stories and still fill the grid below.
-  const cards = await loadPublishedStoryCards(TOP_STORY_COUNT + 12, "rewritten");
+  const [cards, t] = await Promise.all([
+    loadPublishedStoryCards(TOP_STORY_COUNT + 12, "rewritten"),
+    getTranslations("home"),
+  ]);
+  const topHeading = t("top_heading");
+  const topExplainer = t("top_explainer");
   const top = pickTopStories(cards);
   const topIds = new Set(top.map((card) => card.id));
   const rest = cards.filter((card) => !topIds.has(card.id)).slice(0, 12);
@@ -60,32 +49,27 @@ export default async function HomePage() {
           dateModified: cards[0]?.updatedAt ?? null,
           topStories: itemListSchema(
             top.map((card) => ({ name: card.headline, path: `/artikel/${card.slug}` })),
-            { name: `${TOP_HEADING} auf ${SITE.name}`, description: TOP_EXPLAINER, ranked: true }
+            { name: `${topHeading} auf ${SITE.name}`, description: topExplainer, ranked: true }
           ),
           speakableSelectors: ["#claim", "#top-stories h3"],
         })}
       />
 
       <Container as="section" className="pt-12 pb-16 sm:pt-20 sm:pb-24" aria-labelledby="claim">
-        <h1 id="claim" className="max-w-5xl font-display text-hero">
-          Viele Quellen.
-          <br />
-          Eine verständliche Zusammenfassung.
+        <h1 id="claim" className="max-w-5xl font-display text-hero max-[380px]:text-[10vw]">
+          {CLAIM_LINES[0]} <br />
+          {CLAIM_LINES[1]}
         </h1>
-        <p className="mt-6 max-w-2xl text-ink-soft text-lede">
-          Mit kebab.news vergleichst du, wie verschiedene Medien über dasselbe Ereignis berichten.
-          Das Werkzeug zeigt dir, welche Aussagen belegt sind, wo sich Quellen widersprechen und
-          welche Fragen offenbleiben.
-        </p>
+        <p className="mt-6 max-w-2xl text-ink-soft text-lede">{t("intro")}</p>
 
         {top.length > 0 ? (
           <div id="top-stories" className="mt-12 sm:mt-16">
             <Carousel
-              label={TOP_HEADING}
+              label={topHeading}
               header={
                 <>
-                  <h2 className="font-display text-title">{TOP_HEADING}</h2>
-                  <p className="mt-2 max-w-2xl text-ink-mute text-sm">{TOP_EXPLAINER}</p>
+                  <h2 className="font-display text-title">{topHeading}</h2>
+                  <p className="mt-2 max-w-2xl text-ink-mute text-sm">{topExplainer}</p>
                 </>
               }
               slides={top.map((card, index) => ({
@@ -153,7 +137,7 @@ export default async function HomePage() {
         <Container className="py-16 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="how" className="font-display text-title">
-              So entsteht ein Artikel
+              {t("how")}
             </h2>
             <Link
               href="/methodik"
@@ -169,13 +153,13 @@ export default async function HomePage() {
               className="absolute top-4 bottom-4 left-[15px] w-1 rounded-full bg-brand md:top-[15px] md:right-0 md:bottom-auto md:left-0 md:h-1 md:w-auto"
             />
             {STEPS.map((step, index) => (
-              <li key={step.title} className="relative flex gap-4 md:flex-col">
+              <li key={step} className="relative flex gap-4 md:flex-col">
                 <span className="tabular grid size-8 shrink-0 place-items-center rounded-full bg-saffron font-bold text-[#0f1b2d] text-sm ring-4 ring-ink">
                   {index + 1}
                 </span>
                 <div>
-                  <h3 className="font-display text-xl">{step.title}</h3>
-                  <p className="mt-2 text-bg/75 leading-relaxed">{step.body}</p>
+                  <h3 className="font-display text-xl">{t(`${step}_title`)}</h3>
+                  <p className="mt-2 text-bg/75 leading-relaxed">{t(`${step}_body`)}</p>
                 </div>
               </li>
             ))}

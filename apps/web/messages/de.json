@@ -32,8 +32,22 @@
     "toast_logged_in": "Erfolgreich angemeldet.",
     "privacy": "Wir nutzen deine E-Mail-Adresse für den Anmeldelink und dein Konto. Mehr dazu in der <privacy>Datenschutzerklärung</privacy>."
   },
+  "home": {
+    "intro": "„Kompromiss“ oder „Rückzieher“? Schon ein Wort kann den Blick auf ein Ereignis verändern. Bei kebab.news vergleichst du die Schlagzeilen deutschsprachiger Medien direkt miteinander.",
+    "top_heading": "Aktuelle Themen im Vergleich",
+    "top_explainer": "Themen, über die besonders viele unabhängige Medien berichten, stehen weiter vorn.",
+    "coverage": "Diese Medien berichten darüber",
+    "compare": "Schlagzeilen vergleichen",
+    "read": "Artikel lesen",
+    "how": "So funktioniert der Quellenvergleich",
+    "sources_title": "Ein Thema auswählen",
+    "sources_body": "Wir bündeln Berichte über dasselbe Ereignis. Zu jedem Thema siehst du, welche Medien darüber schreiben.",
+    "headlines_title": "Schlagzeilen vergleichen",
+    "headlines_body": "Lies die Überschriften und Kurztexte nebeneinander. Markierte Wörter zeigen dir, wie die Wortwahl den Eindruck verändern kann.",
+    "evidence_title": "Aussagen prüfen",
+    "evidence_body": "Die KI-Zusammenfassung zeigt, wo sich die Quellen einig sind und wo sie sich widersprechen. Über die Links kannst du die Originalbeiträge nachlesen."
+  },
   "footer": {
-    "claim": "Viele Quellen. Eine verständliche Zusammenfassung. Alle Unterschiede transparent.",
     "updated": "Zuletzt aktualisiert:",
     "col_read": "Lesen",
     "col_understand": "Verstehen",

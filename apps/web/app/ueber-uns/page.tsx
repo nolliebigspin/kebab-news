@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Über uns",
@@ -40,9 +41,7 @@ export default function AboutPage() {
       </section>
       <figure className="mt-16 flex max-w-4xl flex-col gap-6 rounded-3xl bg-ink p-8 text-bg sm:flex-row sm:items-center sm:p-10">
         <LogoMark className="size-16 text-bg" />
-        <blockquote className="font-display text-title">
-          Viele Quellen. Eine verständliche Zusammenfassung. Alle Unterschiede transparent.
-        </blockquote>
+        <blockquote className="font-display text-title">{SITE.claim}</blockquote>
       </figure>
       <div className="mt-10 flex flex-wrap gap-3">
         <Button

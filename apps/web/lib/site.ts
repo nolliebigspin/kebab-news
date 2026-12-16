@@ -1,5 +1,7 @@
 import { BASE_URL, GITHUB_URL } from "@kebab/core/site";
 
+export const CLAIM_LINES = ["Ein Thema.", "Viele Schlagzeilen."] as const;
+
 /**
  * Site identity and navigation, shared by Header, MobileNav, Footer, metadata,
  * JSON-LD, the feed and llms.txt. Client-safe (no server-only imports).
@@ -9,7 +11,7 @@ export const SITE = {
   url: BASE_URL,
   github: GITHUB_URL,
   tagline: "We wrapped the news.",
-  claim: "Ein Thema. Viele Schlagzeilen.",
+  claim: CLAIM_LINES.join(" "),
   description:
     "Vergleiche, wie deutschsprachige Medien über dasselbe Ereignis berichten. Entdecke Unterschiede in der Wortwahl und prüfe die Originalquellen.",
   locale: "de_DE",

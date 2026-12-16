@@ -49,7 +49,7 @@ export async function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="max-w-xs">
           <Logo />
-          <p className="mt-4 text-ink-soft text-sm leading-6">{t("claim")}</p>
+          <p className="mt-4 text-ink-soft text-sm leading-6">{SITE.claim}</p>
           {latest ? (
             <p className="mt-4 text-ink-mute text-xs">
               {t("updated")}{" "}
